@@ -7,7 +7,7 @@
 - **학력·교육:** 컴퓨터공학 학사 (`2026.08`, 학점은행제) · Intel KDT AI 과정 930시간 우수 수료 (상위 10% 이내)
 - **연락처·링크:** [kimi26yg@gmail.com](mailto:kimi26yg@gmail.com) · [Velog](https://velog.io/@kimi26yg/posts) · [NVIDIA/TensorRT #4905 제보](https://github.com/NVIDIA/TensorRT/issues/4905#issuecomment-7860702542)
 
-> 최신 프로젝트 상당수가 회사 규정 또는 개인 홈 인프라 보안상 Private 저장소로 운영되고 있습니다. 공개 가능한 핵심 코드([ascamera-hp60c-ldpreload-fix](https://github.com/kimi26yg/ascamera-hp60c-ldpreload-fix), [Garim](https://github.com/kimi26yg/Garim))와 검증된 구조·계측 결과만 아래에 정리합니다.
+> 최신 프로젝트 상당수가 회사 규정 또는 개인 홈 인프라 보안상 Private 저장소로 운영되고 있습니다. 공개 가능한 핵심 코드([dito](https://github.com/kimi26yg/dito), [ascamera-hp60c-ldpreload-fix](https://github.com/kimi26yg/ascamera-hp60c-ldpreload-fix), [Garim](https://github.com/kimi26yg/Garim))와 검증된 구조·계측 결과만 아래에 정리합니다.
 
 ---
 
@@ -26,6 +26,7 @@
 - **성능 · DB 정합성:** LancableTrip Cold Load 6단계 A/B 프로파일링(로컬 프로덕션 Lighthouse Desktop `84.5 → 100`, Mobile `53.0 → 90.0`, 전송량 `-83%`) 및 `CASCADE` 배제 6개 층 안전 제거(`-28,650줄`, `v1.7.1` `603/603` PASS). DecodeDive PostgreSQL Soft Delete·RLS 16경로 분리 및 로컬 DB 리셋 계약 테스트 `21 → 62건`.
 
 ### 3. Meetory · 음성 기록 · Android 음성 IME · 기억 통합 `(Private · 1인 · 2026.06 ~ 진행 중)`
+- **공개 오픈소스 클라이언트 ([kimi26yg/dito](https://github.com/kimi26yg/dito), Public · MIT):** Meetory 내부 통합판과 별개로 직관적인 macOS 음성 받아쓰기·클립보드 메타프롬프트 동작만 분리해 OpenAI·Groq·Ollama 등 BYO STT/LLM 오픈소스로 공개. CoreAudio `ctypes` USB 마이크 핫플러그·폴백, C `dlopen` 번들 런처(`launcher.c`), Swift/AppKit 플로팅 HUD(`hud.swift`), macOS CI(`unittest` 28건 + 네이티브 빌드) 통과.
 - **과설계 임베딩 RAG 폐기 & 재설계 (`ADR #7~#10`):** 기존 `meeting-memory`(43건·115만 자, `0.6B` 임베딩·3,947청크·질문당 4~6회 직렬 LLM, mock 계약 `203/203`)가 실사용에서 느리고 대화 맥락을 깨뜨림을 확인. 벡터 검색을 걷어내고 **SQLite FTS5 + `entities.json` 단일 사전 → Mac mini 로컬 사서(`POST /distill` 1회 압축) → MCP 4도구(`meetory_mcp.py`)**로 통합.
 - **3층 무상태 워커 & 멀티 클라이언트:** Ubuntu 중앙 SSOT(`space`/`status` 격리, `transcript.raw.txt` 보존) + Mac mini 비동기 워커(`202`/폴링/`/ack` 3시간 회의 대응) + macOS Swift 앱 + Galaxy Kotlin 음성 IME. 통합 Step 1~2 완료(CI `unittest` 13파일 66메서드 PASS), Step 3(앱 Ask UI)·Step 4 진행 중.
 
